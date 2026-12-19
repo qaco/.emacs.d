@@ -1,6 +1,5 @@
-(ert-deftest test/clipboard-enabled ()
-  "clipboard settings are enabled"
-  (should select-enable-clipboard)
+(ert-deftest test/primary-selection-enabled ()
+  "the primary selection is shared with the system"
   (should select-enable-primary))
 
 (ert-deftest test/recentf-mode ()

@@ -75,11 +75,6 @@
   (transpose-lines 1)
   (forward-line -1))
 
-(defun project-eshell ()
-  (interactive)
-  (let ((default-directory (project-root (project-current t))))
-    (eshell)))
-
 (defun my/git-branch ()
   (let ((branch (string-trim
                  (shell-command-to-string

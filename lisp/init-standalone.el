@@ -12,7 +12,6 @@
 
 (setq initial-major-mode 'text-mode
       compilation-scroll-output t
-      case-fold-search t          ; case-insensitive search
       scroll-step 1
       auto-window-vscroll nil
       scroll-conservatively 10000)
@@ -34,8 +33,7 @@
 
 ;;; User interface defaults
 
-(setq column-number-mode t
-      blink-cursor-mode nil
+(setq blink-cursor-mode nil
       initial-scratch-message nil
       display-fill-column-indicator-column 80)
 
@@ -43,7 +41,6 @@
 
 (show-paren-mode 1)
 (global-hl-line-mode 1)
-(icomplete-mode 1)
 
 (add-to-list
  'display-buffer-alist
@@ -56,10 +53,7 @@
       vc-follow-symlinks nil
       revert-without-query '(".*")
       read-file-name-completion-ignore-case t
-      read-file-name-function 'read-file-name-default
-      ido-everywhere t
-      ido-create-new-buffer 'always
-      ido-auto-merge-work-directories-length -1)
+      ido-create-new-buffer 'always)
 
 (if (boundp 'fido-vertical-mode)
     (fido-vertical-mode 1)

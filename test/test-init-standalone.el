@@ -4,8 +4,7 @@
 
 (ert-deftest test/variables-configured ()
   "Variables are configured correctly"
-  (should (= (bound-and-true-p fill-column) 80))
-  (should (eq case-fold-search t)))
+  (should (= (bound-and-true-p fill-column) 80)))
 
 (ert-deftest test/modes-enabled ()
   "Global modes are enabled"
