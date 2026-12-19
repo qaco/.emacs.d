@@ -25,6 +25,8 @@
 
 ;; Speed up startup by delaying garbage collection
 (setq gc-cons-threshold most-positive-fixnum)
+(add-hook 'emacs-startup-hook
+          (lambda () (setq gc-cons-threshold (* 16 1024 1024))))
 
 ;; Increase subprocess I/O performance (useful for LSP, etc.)
 (setq read-process-output-max (* 1024 1024))  ;; 1MB
@@ -45,19 +47,8 @@
         transient-values-file  (expand-file-name "values.el"  tdir)))
 
 ;; Setup the compilation cache
-(let ((eln-dir (expand-file-name ".eln-cache/" user-emacs-directory)))
-  ;; Create directory if it doesn't exist
-  (unless (file-directory-p eln-dir)
-    (make-directory eln-dir t))
-  ;; Use the new variable on Emacs 29+, fallback for older versions
-  (if (boundp 'native-comp-cache-directory)
-      (setq native-comp-cache-directory eln-dir)
-    (setq native-comp-eln-load-path (list eln-dir)))
-  ;; Remove old cache folder if it exists (cleanup)
-  (let ((old-cache (expand-file-name "eln-cache/" user-emacs-directory)))
-    (when (and (file-directory-p old-cache)
-               (not (string-equal old-cache eln-dir)))
-      (delete-directory old-cache t))))
+(when (native-comp-available-p)
+  (startup-redirect-eln-cache ".eln-cache"))
 
 (setq my/early-init-loaded t)
 
