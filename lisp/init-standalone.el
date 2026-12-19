@@ -6,8 +6,7 @@
 
 ;;; External tools
 
-(setq browse-url-browser-function 'browse-url-firefox
-      compile-command "make")
+(setq compile-command "make")
 
 ;;; Editing defaults
 
