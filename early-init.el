@@ -36,7 +36,6 @@
 
 ;; Disable startup messages and screens
 (setq inhibit-startup-screen t
-      inhibit-startup-message t
       inhibit-startup-echo-area-message user-login-name)
 
 ;; Setup the transient state

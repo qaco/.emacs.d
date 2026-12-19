@@ -37,8 +37,7 @@
 (use-package tablegen-mode
   :load-path "lisp"
   :mode "\\.td\\'"
-  :hook ((tablegen-mode . eglot-ensure)
-         (tablegen-mode . display-line-numbers-mode)))
+  :hook (tablegen-mode . eglot-ensure))
 
 (require 'llvm-mode)
 (require 'llvm-mir-mode)

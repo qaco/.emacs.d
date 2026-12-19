@@ -17,7 +17,6 @@
   :bind ("C-x C-a A" . org-agenda)
   )
 
-(setq org-agenda-start-with-follow-mode nil)
 (setq org-agenda-span 60)
 
 (with-eval-after-load 'org

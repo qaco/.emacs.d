@@ -1,5 +1,4 @@
-(setq select-enable-clipboard t
-      select-enable-primary t)
+(setq select-enable-primary t)
 
 (use-package xclip
   :ensure t
@@ -14,7 +13,6 @@
         recentf-auto-cleanup 'never)
   :config
   (recentf-mode 1)
-  (add-hook 'kill-emacs-hook #'recentf-save-list)
   (run-with-idle-timer 300 t #'recentf-save-list)
   (run-with-idle-timer 600 t #'recentf-cleanup)
   )

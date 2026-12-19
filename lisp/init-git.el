@@ -7,9 +7,6 @@
 
 (add-hook 'magit-status-mode-hook #'visual-line-mode)
 
-(defun magit-run-post-commit-hook (&rest _args)
-  nil)
-
 (defun my/git-gutter ()
   (unless (bound-and-true-p olivetti-mode)
     (git-gutter-mode 1)))
@@ -18,7 +15,6 @@
   :ensure t
   :hook ((prog-mode . my/git-gutter)
          (text-mode . my/git-gutter)
-         (tablegen-mode . my/git-gutter)
          (conf-mode . my/git-gutter))
   :config
   (setq git-gutter:refresh-timer 1)
